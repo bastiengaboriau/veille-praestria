@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Énergie — Carte interactive des fonctionnalités</title>
+<style>
+  /* ============ RESET & BASE ============ */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    background:radial-gradient(ellipse at top left,#1E2761 0%,#151B47 50%,#0E1234 100%);
+    color:#E8ECFC;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  :root{
+    --navy:#1E2761; --navy-deep:#151B47; --navy-darker:#0E1234;
+    --ice:#CADCFC; --white:#FFFFFF;
+    --accent:#F9E795; --accent-dark:#B8860B;
+    --green:#10B981; --orange:#F59E0B; --grey:#64748B;
+    --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.1);
+    --card-hover:rgba(255,255,255,0.08);
+    --d1:#F9E795; --d2:#97BC62; --d3:#F96167;
+    --d4:#02C39A; --d5:#7DD3FC; --d6:#C084FC; --d7:#F472B6;
+  }
+
+  /* ============ LAYOUT ============ */
+  .container{max-width:1400px;margin:0 auto;padding:32px 24px}
+  header{margin-bottom:32px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .logo{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--accent);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 24px rgba(249,231,149,0.4);
+  }
+  .logo svg{width:22px;height:22px;fill:var(--navy)}
+  .brand h1{font-size:22px;font-weight:700;letter-spacing:-0.01em;color:var(--white)}
+  h2.hero-title{
+    font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-0.025em;
+    color:var(--white);margin:24px 0 12px;line-height:1.1;
+  }
+  h2.hero-title em{color:var(--accent);font-style:normal}
+  .hero-sub{font-size:16px;color:var(--ice);opacity:0.85;max-width:720px;margin-bottom:32px}
+
+  /* ============ STATS BAR ============ */
+  .stats{
+    display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px;
+  }
+  .stat{
+    background:var(--card-bg);border:1px solid var(--card-border);
+    border-radius:14px;padding:18px 22px;flex:1;min-width:160px;
+    backdrop-filter:blur(8px);
+  }
+  .stat .num{font-size:32px;font-weight:800;color:var(--accent);letter-spacing:-0.02em;display:block}
+  .stat .lbl{font-size:12px;color:var(--ice);opacity:0.7;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px}
+  .stat.green .num{color:var(--green)}
+  .stat.orange .num{color:var(--orange)}
+  .stat.grey .num{color:#94A3B8}
+
+  /* ============ FILTERS ============ */
+  .filters{
+    background:var(--card-bg);border:1px solid var(--card-border);
+    border-radius:16px;padding:18px;margin-bottom:28px;
+    backdrop-filter:blur(8px);
+  }
+  .search-wrap{position:relative;margin-bottom:14px}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:var(--ice);opacity:0.5}
+  #search{
+    width:100%;padding:11px 14px 11px 42px;
+    background:rgba(0,0,0,0.25);border:1px solid var(--card-border);
+    border-radius:10px;color:var(--white);font-size:14px;
+    transition:border 0.2s;font-family:inherit;
+  }
+  #search:focus{outline:none;border-color:var(--accent)}
+  #search::placeholder{color:var(--ice);opacity:0.5}
+
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .filter-row:last-child{margin-bottom:0}
+  .filter-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:0.06em;
+    color:var(--ice);opacity:0.6;padding:8px 4px 8px 0;align-self:center;
+  }
+  .pill{
+    background:rgba(0,0,0,0.2);border:1px solid var(--card-border);
+    border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ice);
+    cursor:pointer;transition:all 0.2s;font-family:inherit;font-weight:500;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .pill:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:var(--navy);font-weight:600}
+  .pill .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  /* ============ GRID ============ */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--card-bg);border:1px solid var(--card-border);
+    border-radius:14px;padding:18px;cursor:pointer;
+    transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+    position:relative;overflow:hidden;
+    backdrop-filter:blur(8px);
+    animation:cardIn 0.4s ease backwards;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .card:hover{
+    background:var(--card-hover);
+    transform:translateY(-3px);
+    border-color:rgba(249,231,149,0.4);
+    box-shadow:0 12px 30px rgba(0,0,0,0.3);
+  }
+  .card-accent{
+    position:absolute;top:0;left:0;width:4px;height:100%;
+    background:var(--accent);
+  }
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .feature-id{
+    font-size:11px;font-weight:700;letter-spacing:0.06em;
+    color:var(--accent);background:rgba(249,231,149,0.12);
+    padding:3px 8px;border-radius:6px;
+  }
+
+  .card h3{font-size:15px;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:8px}
+  .card p{font-size:13px;color:var(--ice);opacity:0.75;line-height:1.45}
+  .domain-tag{
+    margin-top:12px;font-size:11px;font-weight:500;
+    color:var(--ice);opacity:0.6;display:flex;align-items:center;gap:6px;
+  }
+  .domain-tag .dot{width:8px;height:8px;border-radius:50%}
+
+  .empty{
+    text-align:center;padding:60px 20px;color:var(--ice);opacity:0.6;grid-column:1/-1;
+  }
+  .empty svg{width:48px;height:48px;fill:currentColor;margin:0 auto 12px;display:block;opacity:0.4}
+
+  /* ============ MODAL ============ */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(14,18,52,0.85);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+    animation:fadeIn 0.2s ease;
+  }
+  .modal-overlay.open{display:flex}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:linear-gradient(180deg,#1E2761 0%,#151B47 100%);
+    border:1px solid var(--card-border);border-radius:20px;
+    max-width:560px;width:100%;max-height:90vh;overflow-y:auto;
+    padding:32px;position:relative;
+    animation:modalIn 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes modalIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:36px;height:36px;
+    background:rgba(255,255,255,0.06);border:none;border-radius:10px;
+    color:var(--white);cursor:pointer;font-size:20px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.2s;
+  }
+  .modal-close:hover{background:rgba(255,255,255,0.12)}
+  .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .modal-head .feature-id{font-size:13px}
+  .modal h3{font-size:24px;font-weight:700;color:var(--white);margin-bottom:14px;letter-spacing:-0.01em;line-height:1.2}
+  .modal-desc{font-size:15px;color:var(--ice);opacity:0.85;margin-bottom:22px;line-height:1.55}
+  .modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .meta-item{background:rgba(0,0,0,0.2);border-radius:10px;padding:12px 14px}
+  .meta-label{font-size:10px;color:var(--ice);opacity:0.5;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+  .meta-value{font-size:14px;color:var(--white);font-weight:500}
+  .meta-value .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+  .persona-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .persona-tag{
+    background:rgba(249,231,149,0.12);color:var(--accent);
+    padding:3px 10px;border-radius:999px;font-size:11px;font-weight:500;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--card-border);
+    font-size:12px;color:var(--ice);opacity:0.5;text-align:center;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:640px){
+    .container{padding:20px 16px}
+    .modal{padding:24px}
+    .modal h3{font-size:20px}
+    .modal-meta{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .stats{gap:10px}
+    .stat{min-width:140px;padding:14px 16px}
+    .stat .num{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L4.5 13.5h6L9 22l10.5-11.5h-6L15 2z"/>
+        </svg>
+      </div>
+      <h1>CRM Énergie</h1>
+    </div>
+    <h2 class="hero-title">Carte interactive des <em>fonctionnalités</em></h2>
+    <p class="hero-sub">41 fonctionnalités structurées en 7 domaines métier pour les acteurs de l'énergie. Filtrez par domaine ou cliquez sur une carte pour le détail.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-total">41</span><span class="lbl">Fonctionnalités</span></div>
+      <div class="stat"><span class="num" id="stat-domains">7</span><span class="lbl">Domaines métier</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filtres">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input type="search" id="search" placeholder="Rechercher une fonctionnalité (ex: PPA, alerte, CEE…)" autocomplete="off">
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Domaine</span>
+      <button class="pill active" data-filter="domain" data-val="all">Tous</button>
+      <button class="pill" data-filter="domain" data-val="1"><span class="dot" style="background:var(--d1)"></span>Commercial</button>
+      <button class="pill" data-filter="domain" data-val="2"><span class="dot" style="background:var(--d2)"></span>Relation client</button>
+      <button class="pill" data-filter="domain" data-val="3"><span class="dot" style="background:var(--d3)"></span>Contrats &amp; risques</button>
+      <button class="pill" data-filter="domain" data-val="4"><span class="dot" style="background:var(--d4)"></span>Opérations énergie</button>
+      <button class="pill" data-filter="domain" data-val="5"><span class="dot" style="background:var(--d5)"></span>Services énergétiques</button>
+      <button class="pill" data-filter="domain" data-val="6"><span class="dot" style="background:var(--d6)"></span>BI &amp; veille</button>
+      <button class="pill" data-filter="domain" data-val="7"><span class="dot" style="background:var(--d7)"></span>KM &amp; IA</button>
+    </div>
+  </nav>
+
+  <main id="grid" class="grid" role="list"></main>
+
+  <footer>CRM Énergie — Carte interactive · Édition mai 2026 · 41 fonctionnalités · 7 domaines métier</footer>
+</div>
+
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="document">
+    <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+    <div class="modal-head" id="modal-head"></div>
+    <h3 id="modal-title"></h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="modal-meta">
+      <div class="meta-item">
+        <div class="meta-label">Domaine</div>
+        <div class="meta-value" id="modal-domain"></div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Sprint d'origine</div>
+        <div class="meta-value" id="modal-sprint"></div>
+      </div>
+    </div>
+    <div>
+      <div class="meta-label" style="font-size:10px;letter-spacing:0.06em;opacity:0.5;text-transform:uppercase;margin-bottom:8px">Cibles client</div>
+      <div class="persona-tags" id="modal-personas"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DOMAINS = {
+  1:{name:'Commercial & AO',         color:'var(--d1)', hex:'#F9E795'},
+  2:{name:'Relation client',         color:'var(--d2)', hex:'#97BC62'},
+  3:{name:'Contrats & risques',      color:'var(--d3)', hex:'#F96167'},
+  4:{name:'Opérations énergie',      color:'var(--d4)', hex:'#02C39A'},
+  5:{name:'Services énergétiques',   color:'var(--d5)', hex:'#7DD3FC'},
+  6:{name:'BI & veille',             color:'var(--d6)', hex:'#C084FC'},
+  7:{name:'Knowledge & IA',          color:'var(--d7)', hex:'#F472B6'}
+};
+
+const FEATURES = [
+  // === Domaine 1 — Commercial & AO ===
+  {id:'F1',  domain:1, status:'livre',    title:"Pipeline d'appels d'offres",       desc:"Suivi end-to-end des AO de l'identification à la décision, 8 étapes Kanban, scoring intégré.", sprint:'Phase 1', personas:['Fournisseur','Courtier','Obligé CEE']},
+  {id:'F2',  domain:1, status:'livre',    title:"Suivi opportunités commerciales",  desc:"Pipeline opportunités natif Twenty enrichi avec relations Client, AO, Contrat.", sprint:'Phase 1', personas:['Fournisseur','Courtier']},
+  {id:'F3',  domain:1, status:'livre',    title:"Workflow Go/No-Go AO",             desc:"Champs decisionGoNoGoStatus, dateDecision, validateurs, 2 vues filtrées dédiées.", sprint:'Sprint 3 (B14)', personas:['Fournisseur','Courtier']},
+  {id:'F4',  domain:1, status:'livre',    title:"Bibliothèque mémoires techniques", desc:"Objet DocumentTemplate, 9 champs (contenu, typeDocument, segmentCible), 5 vues.", sprint:'Sprint 3 (B18)', personas:['Fournisseur','Courtier']},
+  {id:'F5',  domain:1, status:'livre',    title:"Scoring des appels d'offres",      desc:"Champ score, vues filtrées AO Go/NoGo, alertes AO stale dans le cron quotidien.", sprint:'Phase 1', personas:['Fournisseur','Courtier','Obligé CEE']},
+
+  // === Domaine 2 — Relation client ===
+  {id:'F6',  domain:2, status:'livre',    title:"Fiche 360° client",                desc:"5 champs métier (SIRET, APE, segment, statut, owner) + 7 widgets relations (AO, contrats, sites, NC, flex, PPA, EE).", sprint:'Sprint 2 (B01)', personas:['Fournisseur','Producteur ENR','Courtier','Obligé CEE']},
+  {id:'F7',  domain:2, status:'livre',    title:"Gestion contacts multi-rôle",      desc:"Objet Contacts natif renommé, 10 contacts seeds avec poste et email par client.", sprint:'Phase 1', personas:['Fournisseur','Producteur ENR','Courtier','Obligé CEE']},
+  {id:'F8',  domain:2, status:'roadmap', title:"Intégration LinkedIn",             desc:"Enrichissement profils contacts, social selling, alertes mobilité. Roadmap H2.", sprint:'Roadmap H2', personas:['Fournisseur','Producteur ENR','Courtier']},
+  {id:'F9',  domain:2, status:'en-cours', title:"Intégration emails Gmail/M365",    desc:"Synchronisation bidirectionnelle, tracking ouvertures. OAuth en attente.", sprint:'Sprint 2 (B04-B05)', personas:['Fournisseur','Courtier']},
+  {id:'F10', domain:2, status:'en-cours', title:"Intégration Microsoft Teams",      desc:"Notifications canaux + bot de saisie rapide. OAuth Teams en attente.", sprint:'Sprint 2 (B06)', personas:['Fournisseur','Producteur ENR','Courtier']},
+  {id:'F11', domain:2, status:'livre',    title:"Reporting client trimestriel PDF", desc:"17 PDFs générés via reportlab, uploadés en attachments sur chaque fiche client.", sprint:'Sprint 5', personas:['Fournisseur','Producteur ENR','Courtier','Obligé CEE']},
+
+  // === Domaine 3 — Contrats & risques ===
+  {id:'F12', domain:3, status:'livre',    title:"Cycle de vie des contrats",        desc:"Objet ContratEnergie, 6 types (élec/gaz/flex), 7 statuts, dates, montants, clauses.", sprint:'Phase 1', personas:['Fournisseur','Producteur ENR','Courtier']},
+  {id:'F13', domain:3, status:'livre',    title:"Gestion des avenants",             desc:"Objet Avenant, 6 types, 5 statuts, impact financier, justification, traçabilité.", sprint:'Phase 2', personas:['Fournisseur','Producteur ENR']},
+  {id:'F14', domain:3, status:'livre',    title:"Suivi des échéances",              desc:"Vue Contrats à renouveler 6 mois + alerte renouvellement dans cron quotidien.", sprint:'Sprint 1 + Sprint 2 (B08)', personas:['Fournisseur','Courtier']},
+  {id:'F15', domain:3, status:'livre',    title:"Clauses & pénalités",              desc:"Champs clauses (TEXT riche) + pénalités sur chaque contrat, accessible dans la fiche détail.", sprint:'Phase 1', personas:['Fournisseur','Producteur ENR']},
+  {id:'F16', domain:3, status:'livre',    title:"Conformité réglementaire CRE",     desc:"Audit trail natif Timeline + Base KB ISO 9001/14001/50001 (ArticleKb).", sprint:'Sprint 3 (B16-B17)', personas:['Fournisseur','Obligé CEE']},
+  {id:'F17', domain:3, status:'livre',    title:"Gestion des non-conformités",      desc:"Objet NonConformite, 3 niveaux gravité, 5 statuts, CAPA, actions correctives/préventives.", sprint:'Phase 2', personas:['Fournisseur','Producteur ENR','Obligé CEE']},
+
+  // === Domaine 4 — Opérations énergie ===
+  {id:'F18', domain:4, status:'livre',    title:"Catalogue sites & PRM",            desc:"Objets Site (5 types, DPE A-G) + PointLivraison (segments C1-T4, puissances, GRD).", sprint:'Phase 1', personas:['Fournisseur','Producteur ENR']},
+  {id:'F19', domain:4, status:'livre',    title:"Télérelève SGE-TIERS Enedis",      desc:"Structure de données et segments livrés. Ingestion live 30 min via API SGE-TIERS prévue en H2.", sprint:'Phase 1 (live = H2)', personas:['Fournisseur','Producteur ENR']},
+  {id:'F20', domain:4, status:'livre',    title:"Segmentation C1-T4",               desc:"Champ segment natif sur PRM, vue filtrée PRM par segment.", sprint:'Sprint 1', personas:['Fournisseur']},
+  {id:'F21', domain:4, status:'livre',    title:"Suivi consommations détaillées",   desc:"Champs conso livrés sur PRM. Courbes de charge 30 min en H2 avec SGE-TIERS.", sprint:'Phase 1 (live = H2)', personas:['Fournisseur','Producteur ENR']},
+  {id:'F22', domain:4, status:'livre',    title:"Demandes GRD",                     desc:"Objet DemandeGRD, 8 types de demandes, 6 statuts, suivi GRD par site/PRM.", sprint:'Phase 2', personas:['Fournisseur']},
+  {id:'F23', domain:4, status:'livre',    title:"Incidents réseau",                 desc:"Objet IncidentReseau, 6 types, 4 statuts, durée, impact, cause racine, vue SLA.", sprint:'Phase 2', personas:['Fournisseur']},
+  {id:'F24', domain:4, status:'livre',    title:"Recommandations puissance PRM",    desc:"Champs ratioUtilisation + recommandationPuissance, classification auto de 12 PRM.", sprint:'Sprint 4 (B19)', personas:['Fournisseur']},
+
+  // === Domaine 5 — Services énergétiques ===
+  {id:'F25', domain:5, status:'livre',    title:"Opportunités flexibilité",         desc:"Objet OpportuniteFlex, 4 types, 5 statuts, volume MW, valeur, contraintes.", sprint:'Phase 3', personas:['Producteur ENR','Fournisseur']},
+  {id:'F26', domain:5, status:'livre',    title:"Valorisation flex sur marché",     desc:"Suivi MW valorisés, agrégation portefeuille flex client.", sprint:'Phase 3', personas:['Producteur ENR']},
+  {id:'F27', domain:5, status:'livre',    title:"Projets PPA",                      desc:"Objet ProjetPPA, 4 types, 7 statuts, durée, volume, prix, source énergie, décarbonation.", sprint:'Phase 3', personas:['Producteur ENR','Fournisseur']},
+  {id:'F28', domain:5, status:'livre',    title:"Pilotage PPA corporate",           desc:"Vues filtrées PPA pipeline + dashboards spécifiques offtaker corporate.", sprint:'Phase 3', personas:['Producteur ENR']},
+  {id:'F29', domain:5, status:'livre',    title:"Opportunités efficacité énergétique", desc:"Objet OpportuniteEE, 6 types, 6 statuts, économies MWh/EUR, ROI, investissement.", sprint:'Phase 3', personas:['Obligé CEE','Fournisseur']},
+  {id:'F30', domain:5, status:'livre',    title:"Dashboard ROI services énergétiques", desc:"4 widgets (économies MWh, économies €, investissement total, volume flex MW).", sprint:'Sprint 4 (B20)', personas:['Producteur ENR','Fournisseur','Obligé CEE']},
+
+  // === Domaine 6 — BI & veille ===
+  {id:'F31', domain:6, status:'livre',    title:"Dashboard pilotage direction",     desc:"4 KPIs (Pipeline AO €, CA Contrats €, NC ouvertes, Incidents réseau).", sprint:'Sprint 1', personas:['Fournisseur','Producteur ENR','Courtier','Obligé CEE']},
+  {id:'F32', domain:6, status:'livre',    title:"Clients de référence",             desc:"Champs clientReference, secteurActivite (12 options), dateDernierContact + 2 vues.", sprint:'Sprint 3 (B15)', personas:['Fournisseur','Courtier']},
+  {id:'F33', domain:6, status:'livre',    title:"Veille marché énergie",            desc:"Objet VeilleArticle (12 champs), Kanban + 5 vues filtrées (À traiter, Intéressants, etc.).", sprint:'Sprint 5', personas:['Courtier','Fournisseur']},
+  {id:'F34', domain:6, status:'livre',    title:"Import auto AO publics BOAMP",     desc:"Script veille-boamp.py en cron 6h, 47 articles importés au lancement, dédup par référence.", sprint:'Sprint 5', personas:['Fournisseur','Courtier','Obligé CEE']},
+  {id:'F35', domain:6, status:'livre',    title:"Notifications opportunités",       desc:"UX popup à droite pour lecture des AO BOAMP sans quitter le CRM (sub_filter nginx).", sprint:'Sprint 5', personas:['Fournisseur','Courtier']},
+  {id:'F36', domain:6, status:'livre',    title:"Prospection ciblée",               desc:"Vues filtrées par secteur d'activité + statut prospect, segmentation B2B.", sprint:'Sprint 3', personas:['Fournisseur','Courtier']},
+  {id:'F37', domain:6, status:'livre',    title:"Suivi concurrence",                desc:"Objet Concurrent, 8 champs (forces, faiblesses, part marché, positionnement prix).", sprint:'Phase 3', personas:['Fournisseur','Courtier']},
+
+  // === Domaine 7 — Knowledge & IA ===
+  {id:'F38', domain:7, status:'livre',    title:"Base KB ISO 9001 / 14001 / 50001", desc:"Objet ArticleKb, 9 champs (contenu, normeIso, categorie, statut, version) + 3 vues.", sprint:'Sprint 3 (B17)', personas:['Fournisseur','Obligé CEE']},
+  {id:'F39', domain:7, status:'livre',    title:"CAC / CTS / LTV par client",       desc:"4 champs (CAC, CTS, LTV, marge nette acquisition) + calcul par segment, 17 clients valorisés.", sprint:'Sprint 4 (B21)', personas:['Fournisseur','Courtier']},
+  {id:'F40', domain:7, status:'livre',    title:"Simulation prospective CTA/CTS",   desc:"4 champs prévisionnels + 6 scénarios d'optimisation (industrialisation, digitalisation…).", sprint:'Sprint 4 (B22)', personas:['Fournisseur','Producteur ENR','Courtier']},
+  {id:'F41', domain:7, status:'roadmap', title:"IA Claude (6 cas d'usage)",         desc:"Génération mémoires AO, qualification leads, résumé clients, anomalies, churn, négociation. Roadmap H2.", sprint:'Roadmap H2', personas:['Fournisseur','Producteur ENR','Courtier','Obligé CEE']}
+];
+
+// ============ ÉTAT & RENDU ============
+const state = { search:'', domain:'all' };
+const grid = document.getElementById('grid');
+
+function domainLabel(d){ return DOMAINS[d].name; }
+
+function render(){
+  const q = state.search.trim().toLowerCase();
+  const filtered = FEATURES.filter(f => {
+    if(state.domain !== 'all' && String(f.domain) !== state.domain) return false;
+    if(q && !(f.title.toLowerCase().includes(q) ||
+              f.desc.toLowerCase().includes(q) ||
+              f.id.toLowerCase().includes(q) ||
+              f.personas.join(' ').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if(filtered.length === 0){
+    grid.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <div>Aucune fonctionnalité ne correspond à ces filtres.</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((f, i) => `
+    <article class="card" data-id="${f.id}" style="animation-delay:${Math.min(i*20,400)}ms" role="listitem" tabindex="0">
+      <div class="card-accent" style="background:${DOMAINS[f.domain].hex}"></div>
+      <div class="card-head">
+        <span class="feature-id">${f.id}</span>
+      </div>
+      <h3>${f.title}</h3>
+      <p>${f.desc}</p>
+      <div class="domain-tag">
+        <span class="dot" style="background:${DOMAINS[f.domain].hex}"></span>
+        ${domainLabel(f.domain)}
+      </div>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openModal(card.dataset.id));
+    card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(card.dataset.id);} });
+  });
+}
+
+// ============ FILTRES ============
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const f = pill.dataset.filter, v = pill.dataset.val;
+    state[f] = v;
+    document.querySelectorAll(`.pill[data-filter="${f}"]`).forEach(p => p.classList.toggle('active', p === pill));
+    render();
+  });
+});
+document.getElementById('search').addEventListener('input', e => {
+  state.search = e.target.value;
+  render();
+});
+
+// ============ MODAL ============
+const modal = document.getElementById('modal');
+const modalClose = document.getElementById('modal-close');
+
+function openModal(id){
+  const f = FEATURES.find(x => x.id === id);
+  if(!f) return;
+  document.getElementById('modal-head').innerHTML = `
+    <span class="feature-id">${f.id}</span>`;
+  document.getElementById('modal-title').textContent = f.title;
+  document.getElementById('modal-desc').textContent = f.desc;
+  document.getElementById('modal-domain').innerHTML = `<span class="dot" style="background:${DOMAINS[f.domain].hex}"></span>${DOMAINS[f.domain].name}`;
+  document.getElementById('modal-sprint').textContent = f.sprint;
+  document.getElementById('modal-personas').innerHTML = f.personas.map(p => `<span class="persona-tag">${p}</span>`).join('');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){ modal.classList.remove('open'); document.body.style.overflow = ''; }
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+// ============ STATS DYNAMIQUES ============
+function updateStats(){
+  document.getElementById('stat-total').textContent = FEATURES.length;
+  document.getElementById('stat-domains').textContent = Object.keys(DOMAINS).length;
+}
+
+updateStats();
+render();
+
+// ============ AUTO-RESIZE IFRAME (postMessage) ============
+// Si la carte est embarquée dans une iframe, elle informe la page parente
+// de sa hauteur réelle pour que l'iframe se redimensionne automatiquement.
+(function(){
+  if (window.parent === window) return; // mode standalone, rien à faire
+  let lastHeight = 0;
+  function postHeight(){
+    const h = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+    if (h !== lastHeight) {
+      lastHeight = h;
+      window.parent.postMessage({ type: 'crm-energie-carte:height', height: h }, '*');
+    }
+  }
+  // Émet la hauteur après le rendu initial, à chaque resize, et à chaque filtre.
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  new MutationObserver(postHeight).observe(document.getElementById('grid'), { childList: true, subtree: true });
+  setInterval(postHeight, 1000); // filet de sécurité
+})();
+</script>
+</body>
+</html>

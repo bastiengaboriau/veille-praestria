@@ -1,0 +1,101 @@
+<svg width="680" height="540" viewBox="0 0 680 540" xmlns="http://www.w3.org/2000/svg">
+<title>Boîte à outils et outils aux couleurs de Praestria</title>
+<defs>
+<linearGradient id="boxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22426F"/><stop offset="1" stop-color="#132845"/></linearGradient>
+<linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1E3A"/><stop offset="1" stop-color="#070F22"/></linearGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D277"/><stop offset="0.5" stop-color="#C9A227"/><stop offset="1" stop-color="#9A7715"/></linearGradient>
+<linearGradient id="steelG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6EBF1"/><stop offset="0.5" stop-color="#AEB8C5"/><stop offset="1" stop-color="#7C8694"/></linearGradient>
+</defs>
+
+<ellipse cx="340" cy="486" rx="250" ry="20" fill="#000000" opacity="0.12"/>
+
+<g stroke-linecap="round">
+<g transform="translate(250,268) rotate(-30)">
+<rect x="-2.5" y="-120" width="5" height="120" fill="url(#steelG)"/>
+<rect x="-12" y="-176" width="24" height="60" rx="11" fill="#16294A" stroke="#C9A227" stroke-width="1.5"/>
+<rect x="-12" y="-176" width="24" height="13" rx="6" fill="url(#goldG)"/>
+<rect x="-12" y="-150" width="24" height="5" fill="#C9A227"/>
+</g>
+<g transform="translate(262,268) rotate(-16)">
+<rect x="-2.5" y="-128" width="5" height="128" fill="url(#steelG)"/>
+<rect x="-12" y="-186" width="24" height="62" rx="11" fill="#16294A" stroke="#C9A227" stroke-width="1.5"/>
+<rect x="-12" y="-186" width="24" height="13" rx="6" fill="url(#goldG)"/>
+<rect x="-12" y="-159" width="24" height="5" fill="#C9A227"/>
+</g>
+<g transform="translate(274,268) rotate(-3)">
+<rect x="-2.5" y="-132" width="5" height="132" fill="url(#steelG)"/>
+<rect x="-12" y="-190" width="24" height="62" rx="11" fill="#16294A" stroke="#C9A227" stroke-width="1.5"/>
+<rect x="-12" y="-190" width="24" height="13" rx="6" fill="url(#goldG)"/>
+<rect x="-12" y="-163" width="24" height="5" fill="#C9A227"/>
+</g>
+<g transform="translate(286,268) rotate(9)">
+<rect x="-2.5" y="-126" width="5" height="126" fill="url(#steelG)"/>
+<rect x="-11" y="-184" width="22" height="60" rx="10" fill="#16294A" stroke="#C9A227" stroke-width="1.5"/>
+<rect x="-11" y="-184" width="22" height="12" rx="6" fill="url(#goldG)"/>
+<rect x="-11" y="-158" width="22" height="5" fill="#C9A227"/>
+</g>
+<g transform="translate(298,268) rotate(20)">
+<rect x="-2.5" y="-118" width="5" height="118" fill="url(#steelG)"/>
+<rect x="-11" y="-174" width="22" height="58" rx="10" fill="#16294A" stroke="#C9A227" stroke-width="1.5"/>
+<rect x="-11" y="-174" width="22" height="12" rx="6" fill="url(#goldG)"/>
+<rect x="-11" y="-149" width="22" height="5" fill="#C9A227"/>
+</g>
+</g>
+
+<g transform="translate(470,150) rotate(34)">
+<rect x="-7" y="0" width="14" height="120" rx="7" fill="url(#goldG)"/>
+<rect x="9" y="6" width="14" height="116" rx="7" fill="#C9A227"/>
+<path d="M-12,-2 Q-2,-34 14,-30 Q34,-26 26,4 Z" fill="url(#steelG)" stroke="#6E7886" stroke-width="1"/>
+<circle cx="6" cy="2" r="6" fill="#16294A"/>
+</g>
+
+<g transform="translate(548,196) rotate(8)" stroke-linecap="round">
+<rect x="-6" y="-2" width="34" height="20" rx="5" fill="#16294A" stroke="#C9A227" stroke-width="1.2"/>
+<g transform="rotate(-44)"><rect x="-3" y="-92" width="6" height="94" rx="3" fill="url(#goldG)"/></g>
+<g transform="rotate(-30)"><rect x="-3" y="-100" width="6" height="102" rx="3" fill="url(#steelG)"/></g>
+<g transform="rotate(-16)"><rect x="-3" y="-94" width="6" height="96" rx="3" fill="url(#goldG)"/></g>
+<g transform="rotate(-3)"><rect x="-3" y="-100" width="6" height="102" rx="3" fill="url(#steelG)"/></g>
+<g transform="rotate(10)"><rect x="-3" y="-90" width="6" height="92" rx="3" fill="url(#goldG)"/></g>
+</g>
+
+<rect x="118" y="252" width="444" height="74" rx="12" fill="url(#lidG)"/>
+<rect x="120" y="256" width="92" height="66" rx="9" fill="#0A1428" stroke="#C9A227" stroke-width="1.2" opacity="0.95"/>
+<rect x="468" y="256" width="92" height="66" rx="9" fill="#0A1428" stroke="#C9A227" stroke-width="1.2" opacity="0.95"/>
+<g stroke="#C9A227" stroke-width="1" opacity="0.5">
+<line x1="225" y1="262" x2="225" y2="316"/><line x1="240" y1="262" x2="240" y2="316"/><line x1="255" y1="262" x2="255" y2="316"/>
+<line x1="425" y1="262" x2="425" y2="316"/><line x1="440" y1="262" x2="440" y2="316"/><line x1="455" y1="262" x2="455" y2="316"/>
+</g>
+<rect x="300" y="258" width="80" height="62" rx="8" fill="#13233F" stroke="#C9A227" stroke-width="1.3"/>
+
+<rect x="298" y="248" width="84" height="16" rx="5" fill="#0B1730"/>
+<rect x="312" y="226" width="14" height="26" fill="#0B1730"/>
+<rect x="354" y="226" width="14" height="26" fill="#0B1730"/>
+<rect x="306" y="220" width="68" height="15" rx="7.5" fill="url(#goldG)" stroke="#8A6A12" stroke-width="0.8"/>
+
+<rect x="135" y="320" width="410" height="150" rx="14" fill="url(#boxG)"/>
+<rect x="135" y="320" width="410" height="150" rx="14" fill="none" stroke="#C9A227" stroke-width="1.5" opacity="0.55"/>
+<rect x="135" y="446" width="410" height="24" rx="0" fill="#0E1F3A" opacity="0.55"/>
+<rect x="151" y="334" width="378" height="122" rx="9" fill="none" stroke="#C9A227" stroke-width="0.8" opacity="0.35"/>
+
+<g stroke="#E8C765" stroke-width="2.2" stroke-linecap="round">
+<line x1="220" y1="380" x2="239" y2="380"/><line x1="218" y1="386" x2="235" y2="395"/><line x1="214" y1="390" x2="224" y2="406"/>
+<line x1="209" y1="392" x2="209" y2="410"/><line x1="204" y1="390" x2="194" y2="406"/><line x1="200" y1="386" x2="183" y2="395"/>
+<line x1="198" y1="380" x2="179" y2="380"/><line x1="200" y1="374" x2="183" y2="365"/><line x1="204" y1="370" x2="194" y2="354"/>
+<line x1="209" y1="368" x2="209" y2="350"/><line x1="214" y1="370" x2="224" y2="354"/><line x1="218" y1="374" x2="235" y2="365"/>
+</g>
+<circle cx="209" cy="380" r="33" fill="none" stroke="#C9A227" stroke-width="1.4" opacity="0.85"/>
+<circle cx="209" cy="380" r="8" fill="#0F1E3A" stroke="#C9A227" stroke-width="1.6"/>
+<circle cx="209" cy="380" r="3" fill="#F1D277"/>
+
+<text x="258" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#EDC868" letter-spacing="1">Praestria</text>
+<line x1="259" y1="404" x2="505" y2="404" stroke="#C9A227" stroke-width="1.2" opacity="0.8"/>
+<text x="259" y="424" font-family="Georgia, serif" font-size="12" fill="#C9A227" letter-spacing="4">ÉNERGIE &amp; PERFORMANCE</text>
+
+<g transform="translate(168,432) rotate(-6)">
+<rect x="-30" y="-26" width="60" height="52" rx="11" fill="url(#goldG)" stroke="#8A6A12" stroke-width="1"/>
+<rect x="-30" y="-26" width="60" height="14" rx="7" fill="#16294A"/>
+<rect x="-20" y="12" width="40" height="10" rx="3" fill="#16294A"/>
+<rect x="-46" y="20" width="34" height="14" rx="2" fill="#E6EBF1" stroke="#9AA4B1" stroke-width="0.8"/>
+<rect x="-50" y="19" width="6" height="16" rx="2" fill="#16294A"/>
+</g>
+</svg>
