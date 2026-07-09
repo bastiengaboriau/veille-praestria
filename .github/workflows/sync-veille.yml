@@ -1,0 +1,91 @@
+name: 🔄 Sync Veille & Build Site
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '01-VEILLE/ARTICLES/**'
+      - '01-VEILLE/REGLEMENTATIONS/**'
+      - '.github/workflows/sync-veille.yml'
+  workflow_dispatch:
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🔗 Checkout praestria-site
+        uses: actions/checkout@v4
+        with:
+          repository: bastiengaboriau/praestria-site
+          path: ./03-SITE_PRAESTRIA_PROJECT
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: './03-SITE_PRAESTRIA_PROJECT/package-lock.json'
+
+      - name: 🔄 Sync Veille → Site
+        run: |
+          cd 03-SITE_PRAESTRIA_PROJECT
+          npm ci
+          npm run sync:veille
+
+      - name: 🏗️ Build Next.js
+        run: |
+          cd 03-SITE_PRAESTRIA_PROJECT
+          npm run build
+
+      - name: 📤 Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: 03-SITE_PRAESTRIA_PROJECT/out/
+          retention-days: 7
+
+      - name: 📢 Slack Notification (Success)
+        if: success()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          payload: |
+            {
+              "text": "✅ Veille synchronisée et site construit",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*✅ Synchronisation réussie*\n\n📰 Fiches mises à jour\n🌐 Site généré\n\nBuild: <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Voir les détails>"
+                  }
+                }
+              ]
+            }
+
+      - name: 📢 Slack Notification (Failure)
+        if: failure()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          payload: |
+            {
+              "text": "❌ Erreur lors de la synchronisation",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*❌ Synchronisation échouée*\n\n⚠️ Vérifier les logs\n\nBuild: <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Voir les détails>"
+                  }
+                }
+              ]
+            }
